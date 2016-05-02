@@ -86,4 +86,4 @@ predicted_labels = pipe.fit(data).getLabels();
 [[images/axis_weighting.png]]
 
 #### Final thoughts
-Though this is a trivial example and rarely will there ever be a perfectly separably hyperplane in your data, it emphasizes the importance of exploring your data before modeling, and applying transformations or pre-preprocessing techniques where appropriate to achieve maximal efficacy in your clustering.
+Though this is a trivial example and rarely will there ever be a perfectly linearly-separable hyperplane in your data, it emphasizes the importance of exploring your data before modeling, and applying transformations or pre-preprocessing techniques where appropriate to achieve maximal efficacy in your clustering.
