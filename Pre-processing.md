@@ -33,9 +33,22 @@ RealMatrix inverse_train = t.inverseTransform(train); // should equal X1
 
 ### Pre-processing in practice (in conjunction with the `Pipeline` object)
 
-Clust4j includes a toy `DataSet` of intertwining crescents for bench-marking various algorithms (see `ExampleDataSets.loadToyMoons()`):
+Clust4j includes a toy `DataSet` of intertwining crescents for bench-marking various algorithms (see `ExampleDataSets.loadToyMoons()`). X1 vs X2:
 
 [[images/actuals.png]]
+
+X1 vs X3 (notice that in this dimension, we can achieve linear separability!):
+
+[[images/z_axis.png]]
+
+Head:
+
+| X1       | X2        | X3       | labels |
+| -------: | --------: | -------: | --: |
+| 1.582023 | -0.445815 | 0.461456 | 1 |
+| 0.066045 | 0.439207  | 0.480332 | 1 |
+| 0.736631 | -0.398963 | 0.501694 | 1 |
+| -1.056928| 0.242456  | 0.025548 | 0 |
 
 Here's the setup for an example you can run:
 
@@ -43,23 +56,7 @@ Here's the setup for an example you can run:
 // load the dataset
 DataSet moons = ExampleDataSets.loadToyMoons();
 final int[] actual_labels = moons.getLabels();
-
-// Add a Z offset...
-moons.addColumn("X3", VecUtils.scalarMultiply(VecUtils.asDouble(moons.getLabels()), 0.5));
 ```
-
-So, the data head now looks like:
-
-| X1       | X2        | X3  | labels |
-| -------: | --------: | --: | --: |
-| 1.582023 | -0.445815 | 0.5 | 0 |
-| 0.066045 | 0.439207  | 0.5 | 1 |
-| 0.736631 | -0.398963 | 0.5 | 0 |
-| -1.056928| 0.242456  | 0.0 | 1 |
-
-And the z-axis offset looks like this:
-
-[[images/z_axis.png]]
 
 Most algorithms cannot segment the two classes without any pre-processing:
 
@@ -68,7 +65,7 @@ RealMatrix data = moons.getData();
 KMeansParameters params = new KMeansParameters(2);
 
 KMeans model = params.fitNewModel(data);
-int[] predicted_labels = model.getLabels();
+int[] predicted_labels = model.getLabels(); // maybe 50% accurate (depending on random state)?
 ```
 
 [[images/no_preprocessing.png]]
@@ -89,4 +86,4 @@ predicted_labels = pipe.fit(data).getLabels();
 [[images/axis_weighting.png]]
 
 #### Final thoughts
-Though this is a trivial example, it emphasizes the importance of exploring your data before modeling, and applying transformations or pre-preprocessing techniques where appropriate to achieve maximal efficacy in your clustering.
+Though this is a trivial example and rarely will there ever be a perfectly separably hyperplane in your data, it emphasizes the importance of exploring your data before modeling, and applying transformations or pre-preprocessing techniques where appropriate to achieve maximal efficacy in your clustering.
